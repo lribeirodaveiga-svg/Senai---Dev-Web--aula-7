@@ -13,9 +13,19 @@ function NovoAluno() {
     const navegar = useNavigate()
 
     function Voltar() {
+  navegar('/Alunos')
+}
+
+
+    function Voltar() {
         navegar('/Alunos')
         return
     }
+
+    <button type="button" onClick={Voltar}>
+  Voltar
+</button>
+
 
    async function cadastrarAluno(e) {
 
@@ -73,7 +83,7 @@ function NovoAluno() {
                         />
                     </div>
 
-                    
+
                     <button type="submit">
                         Cadastrar
                     </button>

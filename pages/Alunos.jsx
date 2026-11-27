@@ -20,6 +20,12 @@ function Alunos() {
         navegar('/NovoAluno')
     }
 
+
+    function EditarAlunoPage(id) {
+        navegar(`/EditarAluno/${id}`)
+    }
+
+   
     useEffect(() => {
 
         async function buscarAlunos() {
@@ -66,13 +72,13 @@ function Alunos() {
 
                                     {carregando? (
                                         <tr>
-                                            <td colspan="3">
+                                            <td colSpan="3">
                                                 Carregando alunos...
                                             </td>
                                         </tr>
                                     ): alunos.length === 0? (
                                         <tr>
-                                            <td colspan="3">
+                                            <td colSpan="3">
                                                 Nenhum aluno cadastrado
                                             </td>
                                         </tr>
@@ -82,15 +88,18 @@ function Alunos() {
                                                 <td>{aluno.nome}</td>
                                                 <td>{aluno.email}</td>
                                                 <td>
-                                                <button className="botao-acao">
-                                                Editar
-                                                </button>
-                                                <button className="botao-acao botao-excluir">
-                                                Excluir
-                                                </button>
+                                                    <button 
+                                                        className="botao-acao" 
+                                                        onClick={() => EditarAlunoPage(aluno.id)}
+                                                    >
+                                                        Editar
+                                                    </button>
+                                                    <button className="botao-acao botao-excluir">
+                                                        Excluir
+                                                    </button>
                                                 </td>
                                             </tr>
-                                      ))    
+                                        ))    
                                     )}
                                 </tbody>
                     </table>
@@ -104,7 +113,3 @@ function Alunos() {
  )
 }
 export default Alunos
-
-/*
-*/
-
